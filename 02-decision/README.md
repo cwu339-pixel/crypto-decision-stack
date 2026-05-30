@@ -15,7 +15,7 @@ This layer takes a candidate that has survived Research (evidence pack + adversa
 | [`artifacts/decision-card_sample_DOGE.md`](artifacts/decision-card_sample_DOGE.md) | Contrast card, same run. Score `45/avoid`; still paper `go_probe`, still gated to `wait`. |
 | [`artifacts/paper-run-scoreboard.md`](artifacts/paper-run-scoreboard.md) | Sanitized excerpt of the live scoreboard: current counts, the paper sleeves, and an explicit "why this is not enough" section. |
 
-All three are copied from real runs and sanitized (absolute `/Users/...` paths → `<repo>/...`; no keys, tokens, or emails).
+All three are copied from real runs and sanitized (absolute local paths → `<repo>/...`; no keys, tokens, or emails).
 
 ## How a Decision Card hard-constrains action
 
