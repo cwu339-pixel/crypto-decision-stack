@@ -1,0 +1,12 @@
+.env
+.env*
+*.key
+*keypair*
+*secret*
+*.pem
+id_*
+wallet*.json
+__pycache__/
+.venv/
+node_modules/
+.DS_Store
