@@ -1,10 +1,20 @@
 # Architecture
 
-This repo is one loop, not three tools. A crypto trade idea flows
-**Research → Decision → Execution → Review**, and the Review stage feeds a
+This repo is designed as **one loop, assembled from three independently-built
+systems**. A crypto trade idea is meant to flow
+**Research → Decision → Execution → Review**, with the Review stage feeding a
 correction signal back into Research — including a written record of every call
 that turned out to be wrong. The goal is an auditable, falsifiable pipeline, not
 a P&L claim. Status is stage **P0** (`live_use_allowed = false`).
+
+> **Honest scope (read before the diagram).** Today the three layers are
+> validated *separately* — Research on BTC, Decision on ZEC/DOGE, Execution on
+> Solana memecoins — and share one design discipline, **not yet one execution
+> trace**. The diagram below is the target architecture these systems converge
+> toward; it is not a claim that a single idea has already flowed Research →
+> Execution end to end. Every artifact in this repo is real and from its own
+> layer's runs. (Building the first true cross-layer trace is the explicit next
+> step.)
 
 ## The loop
 

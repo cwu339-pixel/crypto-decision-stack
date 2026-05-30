@@ -78,9 +78,11 @@ important one:
 
 - **It is not live.** `live_use_allowed = false`; the promotion gate is blocked by
   design.
-- **It has no proven alpha.** The paper sample is small (`9 / 30` reviewed). The
-  numbers above are **framework-QA evidence, not an alpha claim** — and the system
-  labels them that way itself.
+- **It has no proven alpha.** The samples are small and *per-layer*: the research
+  review loop has `10/13` completed BTC reviews; the decision layer has `9 / 30`
+  reviewed paper entries on other assets. These are different systems on different
+  assets, not one pipeline's track record. The numbers above are **framework-QA
+  evidence, not an alpha claim** — and the system labels them that way itself.
 - **The real-money probe lost money — and that's logged honestly.** The Solana
   execution probe ran net **−4.88%** across 6 positions. The audit ledger states
   verbatim: *"This does not imply any strategy has validated alpha."* That honesty
