@@ -93,13 +93,10 @@ pipe is real and auditable, not to make money.
 a scheduled review horizon. At horizon, the Review stage fetches the realized
 forward return, **labels the original call `correct` or `incorrect`**, and
 benchmarks accuracy against a naive baseline using a **McNemar** significance gate.
-This is where the loop closes and where the design earns its keep: on the decision
-layer's convergence gate, BTC 7d scored **53.94%** vs **49.45%** baseline
-(**+4.49 pts**) and BTC 3d **52.49%** vs **48.77%** (**+3.72 pts**), with the
-McNemar gate reading **PASS** and a review hit rate of **10/13** — explicitly
-logged as *framework-QA evidence, not an alpha claim*. Critically, the misses are
-recorded in writing too: on **2026-03-31** the system issued **AVOID** on BTC over
-a 7-day horizon, the realized return came in at **+6.74%**, and the review verdict
-was self-labeled **`incorrect`**. That written record of being wrong — fed back as
-a calibration signal into the research roles and scorecard — is the feedback arrow
-in the diagram and the whole reason the stack exists.
+This is where the loop closes: the written record of every wrong call — including
+the **AVOID** that BTC then rallied **+6.74%** past, self-labeled `incorrect` — is
+fed back as a calibration signal into the research roles, and is the dotted
+feedback arrow in the diagram. The aggregate scoreboard (McNemar **PASS**, the
+**+4.49 pt** 7d edge, the **10/13** hit rate) lives in
+**[case-study.md](case-study.md)** and **[01-research/](01-research/)** rather than
+being repeated here — this file is about *structure*; those are about *evidence*.

@@ -1,24 +1,38 @@
 # crypto-decision-stack
 
-> An auditable, falsifiable, end-to-end loop for crypto trade ideas:
+![stage](https://img.shields.io/badge/stage-P0_framework_QA-orange)
+![live use](https://img.shields.io/badge/live__use-false-critical)
+![claim](https://img.shields.io/badge/claim-framework_QA,_not_alpha-lightgrey)
+![license](https://img.shields.io/badge/license-MIT-blue)
+![python](https://img.shields.io/badge/python-3.11+-3776AB?logo=python&logoColor=white)
+
+> An auditable, falsifiable loop for crypto trade ideas:
 > **Research → Decision → Execution → Review** — engineered to catch its own mistakes.
 
 Most "AI crypto" tools stop at a confident chat message and never tell you whether they were right. This stack is the opposite. It is built around one principle: **a trade idea must be reproducible, gated, executed in small size, and then scored against a baseline — including writing down every time it was wrong.**
 
 It is assembled from three real systems I built and ran — each validated *independently*, and not yet wired into a single end-to-end trace (see [Honest status](#honest-status-this-section-is-the-point) before reading the diagram as a live pipeline).
 
-## Architecture
+## TL;DR (30-second read)
 
+| Layer | What it proves | Honest status |
+|---|---|---|
+| **01 · Research**<br/>`crypto-research-agent` | Reproducible multi-role LLM research with a review loop that **scores its own calls** against a baseline — BTC McNemar **PASS**, 7d **+4.49 pts**, hit rate **10/13**, one call self-labeled `incorrect`. | Many runs fall back to deterministic; no proven alpha. |
+| **02 · Decision**<br/>`crypto-multi-debater` | Decision cards that hard-bound *action / size / invalidation / review*, behind a promotion gate where **gate rules outrank the LLM score**. | `9 / 30` paper reviewed; `live_use_allowed = false`. |
+| **03 · Execution**<br/>`defi_dd_copilot` | A tiny **real-money** Solana probe with an audit ledger a reviewer can reconcile against the wallet. | Net **−4.88%**, labeled `no_alpha_yet`, audit-only. |
+
+```mermaid
+flowchart LR
+    Q(["trade idea"]) --> R["01 · Research<br/>multi-role LLM + self-scoring review"]
+    R --> D["02 · Decision<br/>decision card + promotion gate"]
+    D --> X["03 · Execution<br/>tiny real-money probe + audit ledger"]
+    X --> V["Review<br/>McNemar vs naive baseline"]
+    V -.->|"records its own wrong calls"| R
 ```
-          ┌──────────────┐   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐
-question →│ 01 RESEARCH  │ → │ 02 DECISION  │ → │ 03 EXECUTION │ → │   REVIEW     │
-          │ multi-role   │   │ decision card│   │ real-money   │   │ McNemar vs   │
-          │ LLM analysis │   │ + hard gate  │   │ probe + audit│   │ baseline,    │
-          │ + evidence   │   │ (paper book) │   │ ledger       │   │ self-scoring │
-          └──────────────┘   └──────────────┘   └──────────────┘   └──────────────┘
-                ▲                                                          │
-                └───────────────  records its own wrong calls  ◀──────────┘
-```
+
+> The diagram is the **target architecture** the three systems converge toward — not a single executed trace yet. See [Honest status](#honest-status-this-section-is-the-point).
+
+## The three layers
 
 - **[01-research/](01-research/)** — reproducible multi-role research runs with a self-scoring review loop. *(source system: crypto-research-agent)*
 - **[02-decision/](02-decision/)** — decision cards that hard-constrain action / size / invalidation / review, behind a promotion gate. *(source system: crypto-multi-debater)*
